@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhisperX Web Service</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤 WhisperX Web Service</h1>
+            <p>基于WhisperX的语音识别和对齐服务</p>
+        </header>
+
+        <main>
+            <!-- 文件上传区域 -->
+            <section class="upload-section">
+                <h2>📁 文件上传</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="audioFile" accept="audio/*" style="display: none;">
+                    <div class="upload-content" id="uploadContent">
+                        <div class="upload-icon">📁</div>
+                        <p>点击选择音频文件或拖拽到此处</p>
+                        <p class="upload-hint">支持 WAV, MP3, M4A, FLAC, OGG, WEBM 格式</p>
+                    </div>
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <div class="file-icon">🎵</div>
+                        <div class="file-details">
+                            <p class="file-name" id="fileName"></p>
+                            <p class="file-size" id="fileSize"></p>
+                        </div>
+                        <button class="remove-file" id="removeFile">✕</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="audioUrl">或输入音频URL:</label>
+                    <input type="url" id="audioUrl" placeholder="https://example.com/audio.wav">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="language">语言:</label>
+                        <select id="language">
+                            <option value="zh">中文</option>
+                            <option value="en">English</option>
+                            <option value="ja">日本語</option>
+                            <option value="ko">한국어</option>
+                            <option value="">自动检测</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="granularity">对齐粒度:</label>
+                        <select id="granularity">
+                            <option value="segment">段级</option>
+                            <option value="word">词级</option>
+                            <option value="char">字符级</option>
+                        </select>
+                    </div>
+                </div>
+
+
+
+                <div class="button-group">
+                    <button id="transcribeBtn" class="btn btn-primary">仅转写</button>
+                    <button id="alignBtn" class="btn btn-secondary">仅对齐</button>
+                    <button id="transcribeAlignBtn" class="btn btn-success">转写并对齐</button>
+                </div>
+            </section>
+
+            <!-- 实时录音区域 -->
+            <section class="streaming-section">
+                <h2>🎙️ 实时录音</h2>
+                <div class="streaming-controls">
+                    <button id="startStreamBtn" class="btn btn-primary">开始录音</button>
+                    <button id="stopStreamBtn" class="btn btn-danger" disabled>停止录音</button>
+                    <button id="interruptBtn" class="btn btn-warning" disabled>打断</button>
+                </div>
+                
+                <div class="streaming-status">
+                    <span id="streamingStatus">未连接</span>
+                </div>
+            </section>
+
+            <!-- 结果显示区域 -->
+            <section class="result-section">
+                <h2>📝 识别结果</h2>
+                <div class="result-controls">
+                    <button id="copyBtn" class="btn btn-outline">复制JSON</button>
+                    <button id="clearBtn" class="btn btn-outline">清空</button>
+                </div>
+                
+                <div class="result-content">
+                    <div id="resultText" class="result-text"></div>
+                    <div id="resultJson" class="result-json"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by <a href="https://github.com/m-bain/whisperX" target="_blank">WhisperX</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
